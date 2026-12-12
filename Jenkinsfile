@@ -11,7 +11,7 @@ pipeline {
         stage('Checkout TimeRiddle') {
             steps {
                 dir('timeriddle') {
-                    git url: 'https://github.com/PeterPorzuczek/TimeRiddle.git', branch: 'main'
+                   git url: 'https://github.com/PeterPorzuczek/TimeRiddle.git', branch: 'master'
                 }
             }
         }
