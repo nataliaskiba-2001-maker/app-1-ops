@@ -8,6 +8,13 @@ pipeline {
     }
 
     stages {
+        stage('Checkout TimeRiddle') {
+            steps {
+                dir('timeriddle') {
+                    git url: 'https://github.com/PeterPorzuczek/TimeRiddle.git', branch: 'main'
+                }
+            }
+        }
         stage('Build') {
             steps {
                 echo "GREETING: ${params.GREETING}"
