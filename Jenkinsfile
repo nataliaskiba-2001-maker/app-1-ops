@@ -1,20 +1,16 @@
 pipeline {
     agent any
 
+    parameters {
+        string(name: 'GREETING', defaultValue: 'Hello', description: 'Powitanie')
+        choice(name: 'BRANCH', choices: ['main', 'dev', 'test'], description: 'Wybierz galaz')
+    }
+
     stages {
-        stage('Build') {
+        stage('Example') {
             steps {
-                echo 'Buduje aplikacje...'
-            }
-        }
-        stage('Test') {
-            steps {
-                echo 'Testuje aplikacje...'
-            }
-        }
-        stage('Deploy') {
-            steps {
-                echo 'Wdrazam aplikacje...'
+                echo "GREETING: ${params.GREETING}"
+                echo "BRANCH: ${params.BRANCH}"
             }
         }
     }
