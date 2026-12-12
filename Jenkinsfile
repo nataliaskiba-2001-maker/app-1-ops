@@ -8,10 +8,15 @@ pipeline {
     }
 
     stages {
-        stage('Example') {
+        stage('Build') {
             steps {
                 echo "GREETING: ${params.GREETING}"
-                echo "BRANCH: ${params.BRANCH}"
+                echo "Buduje aplikacje z galezi ${params.BRANCH}..."
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Testuje aplikacje...'
             }
         }
         stage('Deploy') {
